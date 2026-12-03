@@ -8,8 +8,10 @@ data/
 logs/
 *.log
 
-# Translated shaders and pipelines (VICTORY_CACHE_DIR).
-cache/
+# Translated shaders and pipelines (VICTORY_CACHE_DIR). The folder itself is
+# part of the release, so keep it; what victory writes in it is not.
+cache/*
+!cache/.gitkeep
 
 # Hashed copies victory makes of the game's own DLLs (xboxbvhbuilder,
 # libhttpclient.gdk, bink2scarlett, amd_fidelityfx_*) from your game folder.

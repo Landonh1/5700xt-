@@ -16,13 +16,14 @@ HOW TO USE
 
 WHAT IS IN THIS REPOSITORY
 Only the release folder: victory.exe, D3D12\D3D12Core.dll, Play.cmd,
-play-rdna1.cmd, README.txt, LICENSE and source\. Nothing from the game is
-here, and nothing that is made while it runs, so a clone is complete. Those
-are ignored by .gitignore, which keeps an upload from adding them again:
+play-rdna1.cmd, README.txt, LICENSE, source\, and an empty cache\ for victory
+to fill (Play.cmd's VICTORY_CACHE_DIR). Nothing from the game is here, and
+nothing that is made while it runs, so a clone is complete. Those are ignored
+by .gitignore, which keeps an upload from adding them again:
 - data\ (saves, settings, crashes.log, telemetry) and logs\ (one file per run).
-- cache\ and victory-image-*.dll: translated shaders, and the hashed copies
-  victory makes of the game's own DLLs (xboxbvhbuilder, libhttpclient.gdk,
-  bink2scarlett, amd_fidelityfx_*) from your game folder.
+- what victory writes in cache\ (translated shaders), and victory-image-*.dll,
+  the hashed copies it makes of the game's own DLLs (xboxbvhbuilder,
+  libhttpclient.gdk, bink2scarlett, amd_fidelityfx_*) from your game folder.
 - the game's DLLs and executable.
 
 CHANGES vs upstream ITzNomadic
