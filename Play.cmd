@@ -1,0 +1,18 @@
+@echo off
+rem VIctory (ITzNomadic fork) tuned for RX 5700 XT (8 GB) + 16 GB RAM, Windows 10/11.
+rem 1) Put the full path to YOUR OWN game_scarlett_master.exe below.
+set "GAME=C:\Users\Landon\Desktop\GTA6\game_scarlett_master_peer.exe"
+
+rem Cache and data next to this file.
+set "VICTORY_CACHE_DIR=%~dp0cache"
+set "VICTORY_DATA_DIR=%~dp0data"
+rem Texture limit: 2600 MB (3200 ran an 8 GB card out of memory in a car chase).
+set "VICTORY_TEXTURE_BUDGET_MB=2600"
+rem Texture uploads per frame 24 -> 64 MB: models and map load faster.
+set "VICTORY_TEXTURE_STAGE_MB=64"
+rem While a texture uploads, show one of the same kind (2 made trees flicker).
+set "VICTORY_KEEP_SHOWN=1"
+
+if not exist "%~dp0logs" mkdir "%~dp0logs"
+for /f %%t in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd-HHmmss"') do set "STAMP=%%t"
+call "%~dp0play-rdna1.cmd" "%GAME%" > "%~dp0logs\play-%STAMP%.log" 2>&1
