@@ -15,19 +15,21 @@ HOW TO USE
    A log of each session is written to the logs folder.
 
 WHAT IS IN THIS REPOSITORY
-The release folder: victory.exe, D3D12\D3D12Core.dll, Play.cmd, play-rdna1.cmd,
-README.txt, LICENSE, source\, and the cache\ it uses (Play.cmd's
-VICTORY_CACHE_DIR), which holds what victory made from your game folder:
+The whole folder as it was left: victory.exe, D3D12\D3D12Core.dll, Play.cmd,
+play-rdna1.cmd, README.txt, LICENSE, source\, and what victory and the title
+wrote beside it:
 - cache\images: victory-image-*.dll, the prepared copies of the game's own
   DLLs (xboxbvhbuilder, libhttpclient.gdk, bink2scarlett, amd_fidelityfx_*).
 - cache\shaders: translated shaders, each named by the rest of its hash.
   victory keeps one in a folder of the first two digits of that hash, so an
   entry uploaded without its folder is a miss and is translated again.
-Because they are made from the game, they are not part of a release.
-What the title writes while it runs is not here, and .gitignore keeps it
-from coming back:
-- data\ (saves, settings, crashes.log, telemetry) and logs\ (one file per run).
-- the game's DLLs and executable.
+- cache\pipelines: the host pipeline library `victory translate --cache
+  --pipelines` fills (host-pipelines.bin).
+- data\7952987A: saves, settings, crashes.log and telemetry.
+- logs\: one file per session.
+
+All of it is made from the game, so a release does not redistribute it. Only
+the game's own DLLs and executable are left out (see .gitignore).
 
 CHANGES vs upstream ITzNomadic
 - Windows 10 fix: victory.exe exports D3D12SDKVersion=620 / D3D12SDKPath so
