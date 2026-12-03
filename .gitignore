@@ -1,5 +1,6 @@
-# What victory and the title write while they run. None of it belongs in the
-# repository: it all comes from your own game files, and it is made again.
+# What the title writes while it runs. None of it belongs in the repository:
+# it all comes from your own game files, and it is made again. The cache\
+# next to victory.exe (VICTORY_CACHE_DIR) is kept with the release.
 
 # Saves, settings, crashes.log, telemetry (VICTORY_DATA_DIR).
 data/
@@ -7,15 +8,6 @@ data/
 # The log of each session (Play.cmd writes one per run).
 logs/
 *.log
-
-# Translated shaders and pipelines (VICTORY_CACHE_DIR). The folder itself is
-# part of the release, so keep it; what victory writes in it is not.
-cache/*
-!cache/.gitkeep
-
-# Hashed copies victory makes of the game's own DLLs (xboxbvhbuilder,
-# libhttpclient.gdk, bink2scarlett, amd_fidelityfx_*) from your game folder.
-victory-image-*.dll
 
 # The game itself.
 game_scarlett_master*.exe

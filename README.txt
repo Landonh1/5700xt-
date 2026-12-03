@@ -15,15 +15,18 @@ HOW TO USE
    A log of each session is written to the logs folder.
 
 WHAT IS IN THIS REPOSITORY
-Only the release folder: victory.exe, D3D12\D3D12Core.dll, Play.cmd,
-play-rdna1.cmd, README.txt, LICENSE, source\, and an empty cache\ for victory
-to fill (Play.cmd's VICTORY_CACHE_DIR). Nothing from the game is here, and
-nothing that is made while it runs, so a clone is complete. Those are ignored
-by .gitignore, which keeps an upload from adding them again:
+The release folder: victory.exe, D3D12\D3D12Core.dll, Play.cmd, play-rdna1.cmd,
+README.txt, LICENSE, source\, and the cache\ it uses (Play.cmd's
+VICTORY_CACHE_DIR), which holds what victory made from your game folder:
+- cache\images: victory-image-*.dll, the prepared copies of the game's own
+  DLLs (xboxbvhbuilder, libhttpclient.gdk, bink2scarlett, amd_fidelityfx_*).
+- cache\shaders: translated shaders, each named by the rest of its hash.
+  victory keeps one in a folder of the first two digits of that hash, so an
+  entry uploaded without its folder is a miss and is translated again.
+Because they are made from the game, they are not part of a release.
+What the title writes while it runs is not here, and .gitignore keeps it
+from coming back:
 - data\ (saves, settings, crashes.log, telemetry) and logs\ (one file per run).
-- what victory writes in cache\ (translated shaders), and victory-image-*.dll,
-  the hashed copies it makes of the game's own DLLs (xboxbvhbuilder,
-  libhttpclient.gdk, bink2scarlett, amd_fidelityfx_*) from your game folder.
 - the game's DLLs and executable.
 
 CHANGES vs upstream ITzNomadic
