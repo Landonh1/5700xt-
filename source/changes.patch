@@ -1,0 +1,96 @@
+﻿diff --git a/apps/victory/src/main.rs b/apps/victory/src/main.rs
+index cd040c5..2cce92a 100644
+--- a/apps/victory/src/main.rs
++++ b/apps/victory/src/main.rs
+@@ -279,3 +279,24 @@ pub(crate) fn default_paths(paths: Vec<PathBuf>) -> Result<Vec<PathBuf>> {
+     );
+     Ok(all)
+ }
++
++/// The Agility SDK version in `D3D12\D3D12Core.dll` beside the program (1.620).
++#[cfg(windows)]
++#[unsafe(no_mangle)]
++#[used]
++#[allow(non_upper_case_globals)]
++pub static D3D12SDKVersion: u32 = 620;
++
++/// `D3D12SDKPath`'s value: a pointer to a C string.
++#[cfg(windows)]
++#[repr(transparent)]
++pub struct SdkPath(*const u8);
++// SAFETY: a pointer to a static string, never written.
++#[cfg(windows)]
++unsafe impl Sync for SdkPath {}
++
++#[cfg(windows)]
++#[unsafe(no_mangle)]
++#[used]
++#[allow(non_upper_case_globals)]
++pub static D3D12SDKPath: SdkPath = SdkPath(c"./D3D12/".as_ptr().cast());
+diff --git a/crates/victory-gpu/src/host.rs b/crates/victory-gpu/src/host.rs
+index e9b9bfb..87e2eb4 100644
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -6986,6 +6986,9 @@ impl HostList {
+         }
+         // SAFETY: our list.
+         if let Err(e) = unsafe { self.list.Close() } {
++            if e.code() == windows::Win32::Foundation::E_OUTOFMEMORY && self.recover_out_of_memory() {
++                return;
++            }
+             #[cfg(feature = "diagnostics")]
+             tracing::error!(
+                 frame = crate::frame::current(),
+@@ -6999,6 +7002,52 @@ impl HostList {
+         }
+     }
+ 
++    /// The driver ran out of memory recording this list (0x8007000E at
++    /// `Close`), which on an 8 GB card with 16 GB of RAM happened in busy
++    /// scenes (car chases) and ended the game. Instead: the list's work is
++    /// dropped (one frame misses it), it is closed empty, texture uploads
++    /// pause for a moment so memory comes back, and play goes on. More than
++    /// `MOST` of these within ten seconds still ends the game, since then
++    /// memory is not coming back. `VICTORY_LIST_OOM_RECOVER=0`: never.
++    fn recover_out_of_memory(&self) -> bool {
++        const MOST: u64 = 8;
++        static ON: OnceLock<bool> = OnceLock::new();
++        static WINDOW: [std::sync::atomic::AtomicU64; 2] = [const { std::sync::atomic::AtomicU64::new(0) }; 2];
++        if !*ON.get_or_init(|| std::env::var_os("VICTORY_LIST_OOM_RECOVER").is_none_or(|v| v != "0")) {
++            return false;
++        }
++        let now = coarse_ms();
++        if now.saturating_sub(WINDOW[0].load(Ordering::Relaxed)) > 10_000 {
++            WINDOW[0].store(now, Ordering::Relaxed);
++            WINDOW[1].store(0, Ordering::Relaxed);
++        }
++        let count = WINDOW[1].fetch_add(1, Ordering::Relaxed) + 1;
++        if count > MOST {
++            return false;
++        }
++        crate::residency::allocation_error(&windows::core::Error::from(windows::Win32::Foundation::E_OUTOFMEMORY));
++        *self.coming.lock().unwrap_or_else(|e| e.into_inner()) = None;
++        *self.deferred() = Deferred::default();
++        self.states.lock().unwrap_or_else(|e| e.into_inner()).clear();
++        self.twins.lock().unwrap_or_else(|e| e.into_inner()).clear();
++        // SAFETY: our list, in its error state after the failed `Close`, on
++        // its own allocator, which no other list records into.
++        let closed = unsafe { self.list.Reset(&self.allocator, None).and_then(|()| self.list.Close()) };
++        if let Err(e) = closed {
++            tracing::error!("an out-of-memory host list could not be closed empty either ({e})");
++            return false;
++        }
++        tracing::warn!(
++            frame = crate::frame::current(),
++            count,
++            "the driver ran out of memory recording a host list: its work was dropped and play goes on"
++        );
++        if let Some(host) = host() {
++            host.log_video_memory("after a list ran out of memory");
++        }
++        true
++    }
++
+     /// `work` finds, on a thread of ours, refreshes that belong at this
+     /// place among the list's steps; they are there when the list is closed.
+     pub(crate) fn refreshes_coming(&self, work: impl FnOnce() -> Vec<aside::Refresh> + Send + 'static) {
