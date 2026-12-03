@@ -18,10 +18,6 @@ rem Sharpening 0.95 -> 0.40 and texture bias -0.45 -> 0: both exaggerate noise i
 set "VICTORY_SHARPEN=0.40"
 set "VICTORY_MIP_BIAS=0"
 
-rem --- Performance test (added by Muse, 2026-12-03). Delete the next line to undo. ---
-rem Prepare and send GPU submissions on a separate thread (the submit thread was ~97% busy).
-set "VICTORY_ASYNC_SUBMIT=1"
-
 if not exist "%~dp0logs" mkdir "%~dp0logs"
 for /f %%t in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd-HHmmss"') do set "STAMP=%%t"
 call "%~dp0play-rdna1.cmd" "%GAME%" > "%~dp0logs\play-%STAMP%.log" 2>&1
