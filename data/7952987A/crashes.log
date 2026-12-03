@@ -1,0 +1,25 @@
+unix time 1796233101, process 8324
+VIctory: unhandled exception 0xc0000005 at victory-image-26a890ddc65d6fa4.dll+0x28c8ea0 (write 0x7ffc37e78ea0: read-execute, in victory-image-26a890ddc65d6fa4.dll+0x28c8ea0)
+  rax 0x7ffc37e78ea0 rbx 0x7ffc3bd41990 rcx 0x25c1ed61880 rdx 0x0 rsi 0x25c1ed616f0 rdi 0x7ffc3bd419e0 rsp 0x9b6c1ffac8 rbp 0x9b6c1ffc60
+  r8 0xf4 r9 0x100 r10 0x7ffcffe60000 r11 0x7ffcffe7e717 r12 0x8 r13 0x0 r14 0x8 r15 0x25c0e5203a0
+  #0  victory-image-26a890ddc65d6fa4.dll+0x28c8ea0
+  #1  victory-image-26a890ddc65d6fa4.dll+0x55dd546
+  #2  victory-image-26a890ddc65d6fa4.dll+0x1e0a35e
+  #3  victory-image-26a890ddc65d6fa4.dll+0x5c1b689
+  #4  ucrtbase.dll+0x707d6
+  #5  victory-image-26a890ddc65d6fa4.dll+0x56a1dd0
+  #6  victory.exe+0x5c064b
+  #7  victory.exe+0x5c1cf1
+  #8  victory.exe+0x14f3b7
+  #9  KERNEL32.DLL+0x2dda7
+  #10 ntdll.dll+0xc9c5c
+
+unix time 1796252112, process 8332
+VIctory: host GPU failure: no host list for the compare of host copies in the card's memory; a diagnostics build with VICTORY_D3D12_DEBUG=1 names the command
+
+unix time 1796252200, process 4320
+VIctory: host GPU failure: host GPU device removed after 3 submissions sent ahead (VICTORY_RELAY=1) of 9 lists; no breadcrumbs (The specified device interface or feature level is not supported on this system. (0x887A0004)); device removed: The GPU will not respond to more commands, most likely because of an invalid command passed by the calling application. (0x887A0006); a diagnostics build with VICTORY_D3D12_DEBUG=1 names the command
+
+unix time 1796252286, process 17988
+VIctory: host GPU failure: a host command list did not close (Not enough memory resources are available to complete this operation. (0x8007000E)): a command recorded into it was invalid; a diagnostics build with VICTORY_D3D12_DEBUG=1 names the command
+
