@@ -25,11 +25,12 @@ wrote beside it:
   entry uploaded without its folder is a miss and is translated again.
 - cache\pipelines: the host pipeline library `victory translate --cache
   --pipelines` fills (host-pipelines.bin).
-- data\7952987A: saves, settings, crashes.log and telemetry.
 - logs\: one file per session.
 
-All of it is made from the game, so a release does not redistribute it. Only
-the game's own DLLs and executable are left out (see .gitignore).
+All of it is made from the game, so a release does not redistribute it. Not
+here: the game's own DLLs and executable, and data\ (saves, settings,
+crashes.log and telemetry), which a release leaves on the player's disk.
+.gitignore keeps both out.
 
 CHANGES vs upstream ITzNomadic
 - Windows 10 fix: victory.exe exports D3D12SDKVersion=620 / D3D12SDKPath so
