@@ -13,6 +13,11 @@ set "VICTORY_TEXTURE_STAGE_MB=64"
 rem While a texture uploads, show one of the same kind (2 made trees flicker).
 set "VICTORY_KEEP_SHOWN=1"
 
+rem --- Night grain test (added by Muse, 2026-12-02). Delete these 2 lines to undo. ---
+rem Sharpening 0.95 -> 0.40 and texture bias -0.45 -> 0: both exaggerate noise in dark scenes.
+set "VICTORY_SHARPEN=0.40"
+set "VICTORY_MIP_BIAS=0"
+
 if not exist "%~dp0logs" mkdir "%~dp0logs"
 for /f %%t in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd-HHmmss"') do set "STAMP=%%t"
 call "%~dp0play-rdna1.cmd" "%GAME%" > "%~dp0logs\play-%STAMP%.log" 2>&1
