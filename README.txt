@@ -14,6 +14,17 @@ HOW TO USE
 3. Double-click Play.cmd. F3 shows FPS/VRAM, F1 settings.
    A log of each session is written to the logs folder.
 
+WHAT IS IN THIS REPOSITORY
+Only the release folder: victory.exe, D3D12\D3D12Core.dll, Play.cmd,
+play-rdna1.cmd, README.txt, LICENSE and source\. Nothing from the game is
+here, and nothing that is made while it runs, so a clone is complete. Those
+are ignored by .gitignore, which keeps an upload from adding them again:
+- data\ (saves, settings, crashes.log, telemetry) and logs\ (one file per run).
+- cache\ and victory-image-*.dll: translated shaders, and the hashed copies
+  victory makes of the game's own DLLs (xboxbvhbuilder, libhttpclient.gdk,
+  bink2scarlett, amd_fidelityfx_*) from your game folder.
+- the game's DLLs and executable.
+
 CHANGES vs upstream ITzNomadic
 - Windows 10 fix: victory.exe exports D3D12SDKVersion=620 / D3D12SDKPath so
   it loads the bundled Agility SDK (D3D12\D3D12Core.dll). Without it the game

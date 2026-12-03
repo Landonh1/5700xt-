@@ -1,0 +1,19 @@
+# What victory and the title write while they run. None of it belongs in the
+# repository: it all comes from your own game files, and it is made again.
+
+# Saves, settings, crashes.log, telemetry (VICTORY_DATA_DIR).
+data/
+
+# The log of each session (Play.cmd writes one per run).
+logs/
+*.log
+
+# Translated shaders and pipelines (VICTORY_CACHE_DIR).
+cache/
+
+# Hashed copies victory makes of the game's own DLLs (xboxbvhbuilder,
+# libhttpclient.gdk, bink2scarlett, amd_fidelityfx_*) from your game folder.
+victory-image-*.dll
+
+# The game itself.
+game_scarlett_master*.exe
