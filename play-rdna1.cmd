@@ -58,6 +58,7 @@ if not defined VICTORY_AMBIENT_AIR set "VICTORY_AMBIENT_AIR=0.15"
 if not defined VICTORY_AMBIENT_SPECULAR set "VICTORY_AMBIENT_SPECULAR=0.8"
 if not defined VICTORY_AMBIENT_SHADE set "VICTORY_AMBIENT_SHADE=0.75,0.6"
 if not defined VICTORY_AMBIENT_MOST set "VICTORY_AMBIENT_MOST=3"
+if not defined VICTORY_AMBIENT_SETTLE set "VICTORY_AMBIENT_SETTLE=250,3,1.5"
 if not defined VICTORY_SHADOW_LIFT set "VICTORY_SHADOW_LIFT=0.10"
 
 rem --- v0.4.0 Pipeline (Wave 1-4): Async Compute Relay + PreludeBatch + Bounded Async Bury ---

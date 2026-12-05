@@ -26,7 +26,7 @@
     <asyncComputeEnabled value="true" />
     <damageModelsEnabled value="true" />
     <decorationResolutionShift value="1" />
-    <directionalScreenSpaceShadowQuality value="0.000000" />
+    <directionalScreenSpaceShadowQuality value="1.000000" />
     <fsrSharpen value="0.200000" />
     <grassLod value="0.800000" />
     <lodScale value="1.000000" />
@@ -65,7 +65,7 @@
     <waterReflectionResX value="512" />
     <waterReflectionResY value="256" />
     <waterReflectionSSR value="true" />
-    <worldHeightShadowQuality value="0.000000" />
+    <worldHeightShadowQuality value="1.000000" />
     <mapMSAA value="false" />
     <vrsEnabled value="false" />
     <manualMipBias value="-1.500000" />
