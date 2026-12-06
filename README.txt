@@ -44,6 +44,18 @@ KNOWN ISSUES
 - No ray tracing on RDNA1: outdoor floors can look dark at night / in areas
   still loading.
 - CPU-bound: ~13-30 FPS depending on the scene.
+- Car panels can disappear and come back: the damaged-car geometry asks for
+  pipelines this build does not create, and those draws are dropped.
+
+NIGHT TEST (Play-night.cmd)
+If shadows are gone and the night sky is black, double-click Play-night.cmd
+instead of Play.cmd for one session. It hands three things back to the title:
+VICTORY_AMBIENT=0 (no flat stand-in for the indirect light), 
+VICTORY_SHADOW_LIFT=0 (no tone lift on the display) and 
+VICTORY_AMBIENT_AIR=0 (no cap on the sky's haze). If the shadows and the sky
+come back, the stand-in is the cause and this is the launcher to use at night.
+If the outdoor floor then goes black, that is the trade-off named above; the
+next test is set "VICTORY_AMBIENT=constant:1" in Play-night.cmd instead.
 
 SOURCE / LICENSE
 GPL-3.0-or-later (see LICENSE). Source: the upstream repo at the commit in
