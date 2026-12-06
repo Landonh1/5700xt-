@@ -134,17 +134,18 @@ if not defined VICTORY_KBM_GTA set "VICTORY_KBM_GTA=1"
 if not defined VICTORY_PANEL set "VICTORY_PANEL=1"
 if not defined VICTORY_LOG if not defined RUST_LOG set "VICTORY_LOG=warn"
 
-rem --- Keep damage models off: the title rewrites settings.xml when it exits ---
-rem Crashed cars swap to damage geometry that needs pipelines this build never creates,
-rem so those draws are dropped and panels vanish. Force the value before every run.
+rem --- Optional: keep damage models off. Off by default: with the value forced to
+rem false the build came up to a black screen, so it stays a switch to try, not the rule.
+rem The title rewrites settings.xml when it exits, so set VICTORY_DAMAGE_MODELS_OFF=1
+rem to re-apply it before and after a run.
 set "SETTINGS_XML=%VICTORY_DATA_DIR%"
 if not defined SETTINGS_XML set "SETTINGS_XML=%~dp0data"
 set "SETTINGS_XML=%SETTINGS_XML%\7952987A\storage\settings\settings.xml"
-call :ForceDamageModelsOff
+if defined VICTORY_DAMAGE_MODELS_OFF call :ForceDamageModelsOff
 
 "%RUNNER%" run "%EXE_PATH%" --console series-s --execute
 set "GAME_EXIT=%errorlevel%"
-call :ForceDamageModelsOff
+if defined VICTORY_DAMAGE_MODELS_OFF call :ForceDamageModelsOff
 exit /b %GAME_EXIT%
 
 :ForceDamageModelsOff

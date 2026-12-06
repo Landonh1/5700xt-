@@ -24,7 +24,7 @@
     <versionMajor value="6" />
     <versionMinor value="0" />
     <asyncComputeEnabled value="true" />
-    <damageModelsEnabled value="false" />
+    <damageModelsEnabled value="true" />
     <decorationResolutionShift value="1" />
     <directionalScreenSpaceShadowQuality value="1.000000" />
     <fsrSharpen value="0.200000" />
