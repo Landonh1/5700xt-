@@ -134,5 +134,20 @@ if not defined VICTORY_KBM_GTA set "VICTORY_KBM_GTA=1"
 if not defined VICTORY_PANEL set "VICTORY_PANEL=1"
 if not defined VICTORY_LOG if not defined RUST_LOG set "VICTORY_LOG=warn"
 
+rem --- Keep damage models off: the title rewrites settings.xml when it exits ---
+rem Crashed cars swap to damage geometry that needs pipelines this build never creates,
+rem so those draws are dropped and panels vanish. Force the value before every run.
+set "SETTINGS_XML=%VICTORY_DATA_DIR%"
+if not defined SETTINGS_XML set "SETTINGS_XML=%~dp0data"
+set "SETTINGS_XML=%SETTINGS_XML%\7952987A\storage\settings\settings.xml"
+call :ForceDamageModelsOff
+
 "%RUNNER%" run "%EXE_PATH%" --console series-s --execute
-exit /b %errorlevel%
+set "GAME_EXIT=%errorlevel%"
+call :ForceDamageModelsOff
+exit /b %GAME_EXIT%
+
+:ForceDamageModelsOff
+if not exist "%SETTINGS_XML%" exit /b 0
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$p='%SETTINGS_XML%'; $q=[char]34; $t=[IO.File]::ReadAllText($p); if($t -match ('damageModelsEnabled value='+$q+'true'+$q)){[IO.File]::WriteAllText($p,($t -replace ('(<damageModelsEnabled value=)'+$q+'true'+$q),('${1}'+$q+'false'+$q))); Write-Host 'damage models: forced off in settings.xml'} elseif($t -notmatch 'damageModelsEnabled'){Write-Host 'damage models: key missing from settings.xml, left unchanged'}"
+exit /b 0
